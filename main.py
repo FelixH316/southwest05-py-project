@@ -2,8 +2,8 @@ from store.inventory import Inventario
 import os 
 
 if __name__ == "__main__":
+    inventario = Inventario()
     while True:
-        inventario = Inventario()
         print("\n--- Sistema de inventario ---")
         print("0. Cargar datos")
         print("1. Guardar inventario")
