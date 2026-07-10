@@ -17,13 +17,10 @@ if __name__ == "__main__":
         print("9. Definir nombre del negocio")
         opcion = input("Selecciona una opción: ")
         if opcion == "0":
-            # Cargar datos
             inventario.cargar_inventario()
         elif opcion == "1":
-            # Guardar inventario
             inventario.guardar_inventario()
         elif opcion == "2":
-            # Agregar producto
             print("\nCreando producto en el inventario...")
             name = input("\tNombre del producto: ")
             price = float(input("\tPrecio del producto: "))
@@ -39,7 +36,7 @@ if __name__ == "__main__":
             # Reabastecer producto
             print("\nReabasteciendo producto...")
             name = input("\tNombre del producto: ")
-            units = input("\tUnidades del producto: ")
+            units = int(input("\tUnidades a agregar del producto: "))
             inventario.reabastecer_producto(name, units)
         elif opcion == "6":
             # Eliminar producto
