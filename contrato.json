@@ -1,0 +1,16 @@
+{
+    "store": "nombre de la tienda",
+    "products":
+    [
+        {
+            "name": "nombre del producto",
+            "price": 99.99,
+            "stock": 8
+        },
+        {
+            "name": "nombre del producto",
+            "price": 12.39,
+            "stock": 3
+        }
+    ]
+}
