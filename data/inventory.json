@@ -1,0 +1,25 @@
+{
+    "store": "Don Baraton",
+    "products": [
+        {
+            "name": "Takis",
+            "price": 3.5,
+            "stock": 7
+        },
+        {
+            "name": "Doritos",
+            "price": 4.5,
+            "stock": 3
+        },
+        {
+            "name": "Jaboncito",
+            "price": 8.0,
+            "stock": 10
+        },
+        {
+            "name": "Rikopollo",
+            "price": 5.0,
+            "stock": 23
+        }
+    ]
+}
