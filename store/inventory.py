@@ -71,16 +71,17 @@ class Inventario:
         print(f"\n\tInventario de la tienda {self.store}")
         print(f"\tExistencias globales: {self.existencias_globales}")
         print(f"\tValor del inventario: {self.valor_inventario}")
-        for producto in self.lista_productos:
-            print(producto)
-    
+        print("\n\tID\tPRODUCTO\tPRECIO\tCANTIDAD")
+        for i, producto in enumerate(self.lista_productos):
+            print(f"\t{i+1}\t{producto.nombre}\t{producto.precio}\t{producto.unidades}")
+
     def mostrar_bajo_stock(self):
-        print(f"\n\tINVENTARIO CON BAJO STOCK")
-        print(f"\tInventario de la tienda {self.store}")
-        for producto in self.lista_productos:
+        print(f"\n\tINVENTARIO CON BAJO STOCK {self.store}")
+        print("\n\tID\tPRODUCTO\tPRECIO\tCANTIDAD")
+        for i, producto in enumerate(self.lista_productos):
             if producto.unidades < 5:
-                print(producto)
-    
+                print(f"\t{i+1}\t{producto.nombre}\t{producto.precio}\t{producto.unidades}")
+
     def reabastecer_producto(self, nombre_producto: str, unidades: int) -> str:
         if unidades < 0:
             warnings.warn("Las unidades para reabastecer no pueden ser menor a 0")
@@ -90,7 +91,7 @@ class Inventario:
                 warnings.warn("Las unidades para reabastecer tienen que ser enteros")
                 return "STR-302"
             else:
-                if producto in self.productos_set:
+                if nombre_producto in self.productos_set:
                     for producto in self.lista_productos:
                         if producto.nombre == nombre_producto:
                             producto.unidades += unidades
@@ -103,7 +104,7 @@ class Inventario:
     def eliminar_producto(self, nombre_producto: str) -> str:
         del_index = 0
         del_flag = False
-        if producto in self.productos_set:
+        if nombre_producto in self.productos_set:
             for index, producto in enumerate(self.lista_productos):
                 if nombre_producto == producto.nombre:
                     del_index = index
