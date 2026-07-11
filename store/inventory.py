@@ -14,24 +14,26 @@ class Inventario:
         self.valor_inventario = 0.00
         self.lista_productos = list()
         self.productos_set = set()
+        self.stock_minimo = 5
 
     def set_store_name(self, store_name:str):
         self.store = store_name
 
     def guardar_inventario(self):
         inventario_json = {
-            "tienda": self.store,
-            "productos": []
+            "store": self.store,
+            "products": []
         }
         for producto in self.lista_productos:
             producto_json = {
-                "name": producto.name,
+                "name": producto.nombre,
                 "price": producto.precio,
                 "stock": producto.unidades
             }
             inventario_json["productos"].append(producto_json)
         with open("data/inventory.json", "w", encoding="utf-8") as file:
             json.dump(inventario_json, file, indent=4, ensure_ascii=False)
+        print("\n\tInventario persistido")
     
     def cargar_inventario(self):
         self.productos_set.clear()
@@ -48,6 +50,8 @@ class Inventario:
                 self.productos_set.add(product_object.nombre)
                 self.lista_productos.append(product_object)
             self.actualizar_valores_globales()
+            print("\tInventario cargado")
+            self.mostrar_inventario()
             return "STR-000"
         except Exception as e:
             warnings.warn(f"No se pudo cargar la información previa, debido a: {e}")
@@ -65,22 +69,33 @@ class Inventario:
             self.lista_productos.append(nuevo_producto)
             self.productos_set.add(nombre)
             self.actualizar_valores_globales()
+            self.mostrar_inventario()
             return "STR-000"
 
-    def mostrar_inventario(self):
-        print(f"\n\tInventario de la tienda {self.store}")
-        print(f"\tExistencias globales: {self.existencias_globales}")
-        print(f"\tValor del inventario: {self.valor_inventario}")
-        print("\n\tID\tPRODUCTO\tPRECIO\tCANTIDAD")
+    def mostrar_inventario(self, low_stock=False):
+        if low_stock:
+            title = f"\n\tInventario con bajo stock de {self.store}"
+        else:
+            title = f"\n\tInventario de {self.store}"
+        div = "\t=" + ("=" * (len(title) - 1))
+        print(title)
+        print(div)
+        print("\tID\tPRODUCTO\tPRECIO\tCANTIDAD")
         for i, producto in enumerate(self.lista_productos):
-            print(f"\t{i+1}\t{producto.nombre}\t{producto.precio}\t{producto.unidades}")
-
-    def mostrar_bajo_stock(self):
-        print(f"\n\tINVENTARIO CON BAJO STOCK {self.store}")
-        print("\n\tID\tPRODUCTO\tPRECIO\tCANTIDAD")
-        for i, producto in enumerate(self.lista_productos):
-            if producto.unidades < 5:
-                print(f"\t{i+1}\t{producto.nombre}\t{producto.precio}\t{producto.unidades}")
+            producto_2_show = producto.nombre
+            if len(producto_2_show) < 8:
+                producto_2_show += (" " * (8 - len(producto_2_show)))
+            if low_stock:
+                if producto.unidades < self.stock_minimo:
+                    print(f"\t{i+1}\t{producto_2_show}\t{producto.precio}\t{producto.unidades}")
+                else:
+                    continue
+            else:
+                print(f"\t{i+1}\t{producto_2_show}\t{producto.precio}\t{producto.unidades}")
+        if not low_stock:
+            print(f"\n\tExistencias globales: {self.existencias_globales}")
+            print(f"\tValor del inventario: {self.valor_inventario}")
+        
 
     def reabastecer_producto(self, nombre_producto: str, unidades: int) -> str:
         if unidades < 0:
@@ -96,6 +111,7 @@ class Inventario:
                         if producto.nombre == nombre_producto:
                             producto.unidades += unidades
                     self.actualizar_valores_globales()
+                    self.mostrar_inventario()
                     return "STR-000"
                 else:
                     warnings.warn("El producto a reabastecer no existe")
@@ -114,6 +130,8 @@ class Inventario:
                 self.productos_set.remove(nombre_producto)
                 self.lista_productos.pop(del_index)
                 self.actualizar_valores_globales()
+                print(f'\tProducto "{nombre_producto}" eliminado')
+                self.mostrar_inventario()
                 return "STR-000"
         else:
             warnings.warn("El producto a eliminar no existe")
@@ -128,4 +146,4 @@ class Inventario:
             inventory_value += full_product_value
         self.existencias_globales = unidades_globales
         self.valor_inventario = inventory_value
-        print("Valores globales actualizados")
+        print("\n\tValores globales actualizados")

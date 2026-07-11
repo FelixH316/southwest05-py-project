@@ -3,6 +3,7 @@ import os
 
 if __name__ == "__main__":
     inventario = Inventario()
+    inventario.cargar_inventario()
     while True:
         print("\n--- Sistema de inventario ---")
         print("0. Cargar datos")
@@ -27,20 +28,17 @@ if __name__ == "__main__":
             stock = int(input("\tUnidades del producto: "))
             inventario.crear_producto(name, price, stock)
         elif opcion == "3":
-            # Mostrar inventario
             inventario.mostrar_inventario()
         elif opcion == "4":
-            # Mostrar inventario con bajo stock
-            inventario.mostrar_bajo_stock()
+            inventario.mostrar_inventario(low_stock=True)
         elif opcion == "5":
-            # Reabastecer producto
-            print("\nReabasteciendo producto...")
-            name = input("\tNombre del producto: ")
+            inventario.mostrar_inventario()
+            name = input("\n\tNombre del producto a reabastecer: ")
             units = int(input("\tUnidades a agregar del producto: "))
             inventario.reabastecer_producto(name, units)
         elif opcion == "6":
-            # Eliminar producto
-            name = input("\tNombre del producto: ")
+            inventario.mostrar_inventario()
+            name = input("\n\tNombre del producto a eliminar: ")
             inventario.eliminar_producto(name)
         elif opcion == "7":
             if os.name == "nt":
@@ -50,9 +48,10 @@ if __name__ == "__main__":
         elif opcion == "8":
             # Salir
             print("Programa finalizado")
+            del inventario
             break
         elif opcion == "9":
-            name = input("\tNombre del negocio: ")
+            name = input("\n\tNombre del negocio: ")
             inventario.set_store_name(name)
         else:
             print("Opción no válida")
